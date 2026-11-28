@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household Budget Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">$</div>
+    <div>
+      <h1>Household Budget Planner</h1>
+      <p>Plan the month, watch the balance, reach the goal.</p>
+    </div>
+  </div>
+  <div class="month-nav">
+    <button id="prev-month" type="button" aria-label="Previous month">‹</button>
+    <strong id="month-label">November 2026</strong>
+    <button id="next-month" type="button" aria-label="Next month">›</button>
+  </div>
+</header>
+
+<main>
+  <section class="cards" aria-label="Monthly summary">
+    <article class="card income">
+      <span class="label">Income</span>
+      <strong id="sum-income">$0</strong>
+      <small id="sum-income-note"></small>
+    </article>
+    <article class="card spent">
+      <span class="label">Spent</span>
+      <strong id="sum-spent">$0</strong>
+      <small id="sum-spent-note"></small>
+    </article>
+    <article class="card left">
+      <span class="label">Left to spend</span>
+      <strong id="sum-left">$0</strong>
+      <small id="sum-left-note"></small>
+    </article>
+    <article class="card saved">
+      <span class="label">Saved</span>
+      <strong id="sum-saved">$0</strong>
+      <small id="sum-saved-note"></small>
+    </article>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Where the money goes</h2>
+        <span id="chart-note" class="note"></span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="donut" viewBox="0 0 220 220" role="img" aria-label="Spending by category"></svg>
+        <ul id="legend" class="legend"></ul>
+      </div>
+      <h3 class="sub">Daily spending</h3>
+      <svg id="bars" viewBox="0 0 640 140" role="img" aria-label="Daily spending bars"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Category budgets</h2>
+        <span class="note">Tap a bar to edit its budget</span>
+      </div>
+      <div id="budgets"></div>
+      <h3 class="sub">Savings goal</h3>
+      <div class="goal">
+        <div class="goal-row">
+          <span id="goal-name">Emergency fund</span>
+          <strong id="goal-amount"></strong>
+        </div>
+        <div class="track"><div id="goal-fill" class="fill goal-fill"></div></div>
+        <p id="goal-note" class="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Transactions</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search transactions" aria-label="Search transactions">
+        <select id="filter-cat" aria-label="Filter by category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+    </div>
+    <form id="add-form" class="add-form">
+      <input id="f-desc" type="text" placeholder="Description" required aria-label="Description">
+      <input id="f-amount" type="number" step="0.01" min="0.01" placeholder="Amount" required aria-label="Amount">
+      <select id="f-cat" aria-label="Category"></select>
+      <select id="f-kind" aria-label="Kind">
+        <option value="expense">Expense</option>
+        <option value="income">Income</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+    <table class="tx">
+      <thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead>
+      <tbody id="tx-body"></tbody>
+    </table>
+    <p id="tx-empty" class="note" hidden>No transactions match.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Your data stays in this browser. Amounts in USD.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
